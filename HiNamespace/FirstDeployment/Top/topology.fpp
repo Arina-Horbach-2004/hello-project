@@ -33,6 +33,8 @@ module HiNamespace {
     instance comDriver
     instance cmdSeq
     instance hiCmpntInstance
+    instance gnssMonitor
+
   # ----------------------------------------------------------------------
   # Pattern graph specifiers
   # ----------------------------------------------------------------------
@@ -108,7 +110,8 @@ module HiNamespace {
       rateGroup_1Hz.RateGroupMemberOut[3] -> ComCcsds.comQueue.run
       rateGroup_1Hz.RateGroupMemberOut[4] -> ComCcsds.aggregator.timeout
       rateGroup_1Hz.RateGroupMemberOut[5] -> CdhCore.cmdDisp.run
-
+      rateGroup_1Hz.RateGroupMemberOut[6] -> gnssMonitor.run
+      
       # 0.5Hz rate group
       rateGroupDriver.CycleOut[Ports_RateGroups.rateGroup_0_5Hz] -> rateGroup_0_5Hz.CycleIn
       rateGroup_0_5Hz.RateGroupMemberOut[0] -> cmdSeq.schedIn
