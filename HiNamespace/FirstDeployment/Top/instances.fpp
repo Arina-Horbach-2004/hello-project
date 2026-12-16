@@ -54,11 +54,11 @@ module HiNamespace {
     stack size Default.STACK_SIZE \
     priority 50
 
-  instance gnssMonitor: GnssMonitor base id 0x10006000 \
-  queue size Default.QUEUE_SIZE \
-  stack size Default.STACK_SIZE \
-  priority 50
-  
+    instance gnssMonitor: HiNamespace.GnssMonitor base id 0x10006000 \
+    queue size Default.QUEUE_SIZE \
+    stack size Default.STACK_SIZE \
+    priority 45
+
   # ----------------------------------------------------------------------
   # Queued component instances
   # ----------------------------------------------------------------------
