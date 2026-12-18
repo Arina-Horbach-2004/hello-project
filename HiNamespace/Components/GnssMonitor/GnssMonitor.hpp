@@ -72,7 +72,11 @@ class GnssMonitor final : public GnssMonitorComponentBase {
 
     //! Return to normal navigation
     void restoreFix();
+   //! A parameter value may be used if it was loaded or has its default
+    bool isUsable(Fw::ParamValid valid) const;
 
+    static constexpr U32 DEFAULT_MIN_SATS = 6;         //!< fallback if MIN_SATS is unavailable
+    static constexpr F32 DEFAULT_DR_LIMIT_M = 500.0f;  //!< fallback if DR_LIMIT_M is unavailable
     static constexpr U32 SATS_NOMINAL = 12;       //!< satellites with clear sky
     static constexpr U32 SAT_GAIN_PER_S = 1;      //!< satellites acquired per cycle
     static constexpr U32 SAT_LOSS_PER_S = 2;      //!< satellites lost per cycle when jammed

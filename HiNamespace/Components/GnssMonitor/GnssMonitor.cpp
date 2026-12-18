@@ -21,9 +21,17 @@ GnssMonitor ::~GnssMonitor() {}
 // ----------------------------------------------------------------------
 
 void GnssMonitor ::run_handler(FwIndexType portNum, U32 context) {
+        // Parameters may be unavailable (e.g. parameter database not loaded):
+    // fall back to safe built-in defaults instead of using 0
     Fw::ParamValid valid;
-    const U32 minSats = this->paramGet_MIN_SATS(valid);
-    const F32 drLimit = this->paramGet_DR_LIMIT_M(valid);
+    U32 minSats = this->paramGet_MIN_SATS(valid);
+    if (!this->isUsable(valid)) {
+        minSats = DEFAULT_MIN_SATS;
+    }
+    F32 drLimit = this->paramGet_DR_LIMIT_M(valid);
+    if (!this->isUsable(valid)) {
+        drLimit = DEFAULT_DR_LIMIT_M;
+    }
 
     // 1. Simulate the receiver, 2. evaluate the fix, 3. react
     this->updateSatellites();
@@ -58,6 +66,10 @@ F32 GnssMonitor ::computeHdop() const {
         return HDOP_NO_FIX;
     }
     return HDOP_K / static_cast<F32>(this->m_sats);
+}
+
+bool GnssMonitor ::isUsable(Fw::ParamValid valid) const {
+    return (valid == Fw::ParamValid::VALID) || (valid == Fw::ParamValid::DEFAULT);
 }
 
 void GnssMonitor ::restoreFix() {
